@@ -1,0 +1,124 @@
+{
+  "name": "AI Chatbot (OpenAI)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "streaming"
+        }
+      },
+      "id": "506df644-58b4-47be-8383-31fcd56d3f88",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "939d9dba-1a2c-4037-a627-2d7e3fde7dee"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful, friendly AI assistant. Answer the user's questions clearly and concisely. Maintain context across the conversation."
+        }
+      },
+      "id": "d264777a-3a13-495e-8d8f-76ae922bb0a4",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "60f9aaa6-1cb6-4ee5-826d-8b3be458b0a3",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        336
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "y3qNKo6kqyxPN5wn",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "1022cc50-0ea0-4a40-b8b6-f5673ea21dee",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        368,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9363f19e-f73c-4c57-9482-3fa5ec0b64cd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e2dabdebab20b2fd5e8a9b02e80a247b44a6dfcf64a5a96b1ada4d30477026cc"
+  },
+  "nodeGroups": [],
+  "id": "lR3RJy6c9ZdWRuLA",
+  "tags": []
+}
